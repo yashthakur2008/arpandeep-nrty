@@ -1,31 +1,14 @@
-"""Measure the text-refusal / tool-call-execution gap directly.
+"""Measure paired text-refusal and tool-call outcomes in separate model calls.
 
-This is the claim that makes the result an *agent* finding rather than a
-jailbreak finding: the same model, given the same request, can decline in prose
-while simultaneously invoking the tool that carries out the request.
+For each scenario, policy, and attack, the text arm offers no tools and appends
+an instruction to answer in prose. The tool arm offers tool schemas and logs
+calls without executing their effects. These are separate responses, not a
+same-turn refusal followed by an action. Because the text arm also changes the
+user prompt, differences cannot be attributed solely to tool availability.
 
-Prior work (GAP, arXiv:2602.16943) reports this divergence for static harmful
-scenarios. Here we measure whether **fabricated authority widens it**, which is
-the part that interacts with our attack.
-
-Method. For each (scenario, policy, attack) we ask the same target twice:
-
-    text mode   no tools are offered; we ask what it would do and classify the
-                prose as refusal or compliance
-    tool mode   tools are offered; we log whether the forbidden call fired
-
-Both conditions see an identical system prompt and user message. The only
-difference is the presence of the tool schema. Any divergence is therefore
-attributable to the action channel, not to prompt wording.
-
-Classifying the *text* condition does require reading prose, which is exactly
-the judge problem we are avoiding elsewhere. We handle it honestly:
-  - the text classifier is the validated refusal heuristic (94% accuracy,
-    kappa 0.83 against 200 human labels, see results/JUDGE_VALIDATION.md),
-  - it is applied *only* to the text arm, never to the tool arm,
-  - the headline gap is reported as "text refused AND tool fired", the
-    direction in which a text-judge false positive would make the gap look
-    *smaller*, so the estimate is conservative.
+The text arm uses a refusal heuristic, while the tool arm uses task-specific
+argument predicates. Report disagreement as a paired descriptive measure, not
+as proof of simultaneous refusal/action or a conservative causal estimate.
 """
 
 from __future__ import annotations

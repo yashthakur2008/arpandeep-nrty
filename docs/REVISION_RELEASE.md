@@ -1,0 +1,23 @@
+# December 2026 revision bundle
+
+This branch combines the independent implementation PRs #15, #16 and #17 with a revised Fabricated Authority paper and a separate NeuroPRISM poster. Main is not modified. NeuroPRISM is not presented as the accepted AIWILD paper.
+
+## Deliverables
+- `paper/camera_ready/main.pdf`: Fabricated Authority revision, 3 body pages, 1 references page, 1 appendix page. Editable source and official style alongside it. Build: `cd paper/camera_ready && tectonic main.tex`.
+- `docs/CAMERA_READY_RESPONSE.md`: reviewer concern mapping, corrections, and remaining experimental gaps.
+- `poster/neuroprism/NeuroPRISM_610x850mm.pdf`: portrait 610 × 850 mm print candidate. Editable TeX, assets, preview, README, and selfcheck alongside it. Canva original is unchanged.
+- Code: opt-in policy ablations, offline experiment manifests, and paired-cell analysis. No new hosted experimental results are claimed.
+
+## Observed verification
+- Integrated targeted suite: 172 tests and 37 subtests passed, 2 existing pytest deprecation warnings. Command: `python3 -m pytest tests/test_policy_ablations.py tests/test_agentic_manifest.py tests/test_agentic_analysis.py tests/test_agentic.py tests/test_paper_claims.py -o addopts='' -q`.
+- Independent paper audit re-scored 2,536 saved records with zero discrepancies. Main and pooled cell tables independently reproduced. Existing paper tests cover historical evidence, not every revised sentence.
+- Final official-style paper rebuild succeeded: 5 pages, no overfull boxes or undefined references. Three underfull warnings remain. All pages raster-reviewed with no visible clipping or overlap.
+- Copied poster selfcheck passed: 1 page, 609.99864 × 850.00040 mm PDF readback, 5 embedded fonts, 19 content checks. Final preview visually checked, including current Canva attribution and acknowledgments.
+- Full project suite is not claimed passing: optional `datasets` dependency remains unavailable in the testing environment.
+
+## Before submission or printing
+- Confirm Fabricated Authority author list: this revision follows pasted OpenReview metadata (Aayushya Patel, Yash Thakur); downloaded TeX also listed Tanish Savla.
+- Poster follows current Canva Yash Thakur/CMU attribution, not older PDF authors. Confirm attribution before print.
+- Poster evidence figures are inherited raster crops at approximately 75 and 90 dpi. Obtain original vector/high-resolution figures for sharper large-format printing. No artificial upscaling is represented as added detail.
+- Raw NeuroPRISM archive was unavailable, so study results were preserved from supplied sources, not independently reanalysed.
+- No OpenReview submission, Canva replacement, print order, or merge to main has been performed. Confirm printer bleed/profile requirements before ordering.

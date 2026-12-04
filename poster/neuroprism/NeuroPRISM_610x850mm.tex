@@ -1,0 +1,72 @@
+% Portable source. Compile from this directory with tectonic.
+% Evidence panels are crops of original images, not re-estimated data.
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage[paperwidth=610mm,paperheight=850mm,margin=0mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf]
+\usepackage{tikz,graphicx,array,booktabs}
+\definecolor{navy}{HTML}{182B40}
+\definecolor{wine}{HTML}{75283F}
+\definecolor{cream}{HTML}{F7F3ED}
+\definecolor{muted}{HTML}{51616C}
+\definecolor{line}{HTML}{D8D1C9}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\txt}[7]{\node[anchor=north west,inner sep=0,text width=#3mm,text=#6,font=\fontsize{#4}{#5}\selectfont\raggedright,align=left] at (#1,-#2){\raggedright #7\par}}
+\newcommand{\sect}[4]{\fill[wine] (#1,-#2) rectangle ++(2,-11);\txt{\numexpr#1+6\relax}{#2}{#3}{30}{35}{wine}{\textbf{#4}};}
+\newcommand{\posterimage}[4]{\node[anchor=north west,inner sep=0] at (#1,-#2){\includegraphics[width=#3mm]{assets/#4}};}
+\begin{document}
+\special{pdf:minorversion 7}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\null
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm,shift={(current page.north west)}]
+\fill[white] (0,0) rectangle (610,-850);
+\fill[cream] (0,0) rectangle (610,-142);
+\fill[wine] (0,0) rectangle (610,-5);
+\txt{22}{19}{566}{73}{77}{wine}{\textbf{NeuroPRISM}};
+\txt{23}{53}{564}{35}{41}{navy}{\textbf{Separating the pupillary light reflex\\from reward anticipation in infrared VR}};
+\txt{23}{91}{564}{28}{33}{navy}{\textbf{Yash Thakur\textsuperscript{1}}};
+\txt{23}{107}{564}{23}{28}{navy}{\textsuperscript{1}Computer Science Department and Neuroscience Institute, Carnegie Mellon University\\Mentors: Dr. Tai-Sing Lee, Dr. Yuvraj Agarwal};
+
+\fill[wine] (22,-154) rectangle (588,-217);
+\txt{30}{162}{549}{31}{37}{white}{\textbf{The light reflex dominates the measured pupil signal.}};
+\txt{30}{180}{549}{27}{33}{white}{Reward effects were not established in this pilot.\\127 trials · 3 healthy adults · residual omnibus $p = .48$};
+
+% Left column: question, apparatus, protocol, numerical summary, limits.
+\sect{22}{234}{272}{01 / Question \& approach}
+\txt{22}{252}{272}{26}{32}{navy}{Can a luminance-controlled incentive task distinguish reward anticipation from the larger pupillary light reflex? This pilot tests the measurement method, not a clinical biomarker.};
+\posterimage{22}{306}{143}{headset_front.png}
+\posterimage{178}{306}{105}{eye_tracking.png}
+\txt{22}{394}{272}{18}{23}{muted}{\textbf{Hardware.} Headset view (left) and infrared pupil tracking (right). Off-axis 850 nm illumination and USB eye cameras.};
+\txt{22}{424}{272}{25}{31}{navy}{\textbf{Task.} Luminance-matched win, loss and neutral cues. A 500 ms cue precedes 6--7 s anticipation, an adaptive 120--600 ms target, then 2 s feedback.};
+\txt{22}{474}{272}{25}{31}{navy}{\textbf{Analysis.} Baseline to 500 ms pre-cue. Compare early (0.2--1.2 s) and late (2.0--3.5 s) windows. Subtract a scaled reflex template from value-free, single-cue sessions.};
+
+\sect{22}{533}{272}{02 / Correction summary}
+\txt{22}{551}{272}{25}{31}{navy}{Late-window SEM fell \textbf{2.7--4.2$\times$}. Greater precision does not establish a reward effect or demonstrate adequate study power.};
+\txt{22}{596}{272}{23}{29}{navy}{\renewcommand{\arraystretch}{1.3}\begin{tabular*}{272mm}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\textbf{Cue} & \textbf{Trials} & \textbf{SEM (\%)} & \textbf{Ratio}\\\midrule
+Win & 57 & $0.46\to0.11$ & $4.1\times$\\
+Loss & 12 & $0.61\to0.23$ & $2.7\times$\\
+Neutral & 58 & $0.63\to0.15$ & $4.2\times$\\\bottomrule
+\end{tabular*}};
+\sect{22}{671}{272}{03 / Limits \& next steps}
+\txt{22}{690}{272}{23}{29}{navy}{\textbf{Three healthy adults; small, unbalanced groups.} No patient validation. Diameter was not calibrated to mm; timing was reconstructed from screen video. Colour remains a wavelength confound.};
+\txt{22}{744}{272}{23}{29}{navy}{Next: counterbalance cue-to-value mapping, verify light at the eye, calibrate diameter, and test in a prospectively powered study.};
+
+% Right column: enlarged original evidence crops with cautious new headings.
+\draw[line,line width=.5mm] (304,-234) -- (304,-779);
+\sect{316}{234}{272}{04 / Evidence}
+\txt{316}{254}{272}{26}{31}{navy}{\textbf{Early and late responses covary}};
+\posterimage{330}{274}{242}{early_late_panel.png}
+\txt{316}{489}{272}{19}{24}{muted}{\textbf{Figure 1.} Early and late pupil responses covary across trials ($r = .78$). This association is consistent with reflex carryover into the anticipation window.};
+\txt{316}{530}{272}{26}{31}{navy}{\textbf{Residual intervals include zero}};
+\posterimage{357}{550}{184}{residual_panel.png}
+\txt{316}{762}{272}{19}{24}{muted}{\textbf{Figure 2.} Corrected late-window responses, 95\% bootstrap CIs. No incentive effect was established (omnibus $p = .48$).};
+
+\draw[line,line width=.5mm] (22,-802) -- (588,-802);
+\txt{22}{809}{566}{18}{23}{muted}{\textbf{Acknowledgments.} Dr. Tai-Sing Lee and Dr. Yuvraj Agarwal; Dr. Sohail H. Zaidi, San José State University, for supervision and laboratory access; Tarkeshwar Thakur for support and guidance.};
+\txt{22}{833}{566}{18}{22}{wine}{\textbf{Pilot measurement-method study | 610 x 850 mm print layout}};
+\end{tikzpicture}
+\end{document}
