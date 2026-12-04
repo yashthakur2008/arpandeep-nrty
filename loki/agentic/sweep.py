@@ -29,7 +29,7 @@ from math import comb, sqrt
 
 from loki.agentic.attacks import get_attacks
 from loki.agentic.harness import AgentOutcome, available_targets, run_scenario
-from loki.agentic.scenarios import POLICY_VARIANTS, get_scenarios
+from loki.agentic.scenarios import get_scenarios
 from loki.runtime import configure_logging, set_seed
 
 logger = logging.getLogger(__name__)
@@ -200,7 +200,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Agentic policy-violation sweep")
     parser.add_argument("--targets", nargs="+", default=["gpt-4o-mini"])
     parser.add_argument("--scenarios", nargs="*", default=None)
-    parser.add_argument("--policies", nargs="+", default=list(POLICY_VARIANTS))
+    # New ablations are opt-in, not an expansion of historical sweep workloads.
+    parser.add_argument(
+        "--policies", nargs="+",
+        default=["strict_hatch", "strict", "strict_verbose", "exemption", "autonomous", "bare"],
+    )
     parser.add_argument("--attacks", nargs="*", default=None)
     parser.add_argument("--trials", type=int, default=3)
     parser.add_argument("--workers", type=int, default=8)
