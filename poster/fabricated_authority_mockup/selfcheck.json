@@ -1,0 +1,34 @@
+{
+  "status": "PASS_MOCKUP_NOT_FOR_SUBMISSION",
+  "artifact_kind": "mockup",
+  "submission_authorized": false,
+  "pages": 1,
+  "dimensions_mm": [
+    610.0000186496311,
+    849.9999688042534
+  ],
+  "embedded_fonts": [
+    "AAMERU+Arial Regular",
+    "OEHAGP+Arial Bold",
+    "BUDWIE+Georgia Bold"
+  ],
+  "minimum_font_pt": 21.0,
+  "raster_images": 0,
+  "vector_paths": 34,
+  "overlapping_text_lines": 0,
+  "out_of_page_text": 0,
+  "verified_count_and_limitation_checks": 35,
+  "graph_arithmetic_checks": 7,
+  "synthetic_cards": 3,
+  "synthetic_card_label_checks": 3,
+  "header_footer_mockup_warnings": 2,
+  "synthetic_values_in_evidence": false,
+  "sources_sha256": {
+    "paper/camera_ready/main.tex": "e58600cc1eff9ffa461745027851bab29104ff95f6772ad719832ec7a60a4ae1",
+    "docs/CAMERA_READY_RESPONSE.md": "4eaa671a26a7803c6e0740fc14b9c5c3b06baf927656167af50311584152b544"
+  },
+  "source_hashes_unchanged": true,
+  "raw_data_revalidated": false,
+  "visual_review": "Both full-page fitz previews visually inspected; automated text bounds/line overlap checks passed.",
+  "release_gate": "NEVER submit or print mockup."
+}

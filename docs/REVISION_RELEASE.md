@@ -1,5 +1,13 @@
 # December 2026 revision bundle
 
+## Latest: reference-style poster and teaching guide
+
+The evidence poster now follows the image supplied directly in chat: rust-red header/footer, pale-blue columns, a wider center and white figure cards. Its current editable source is `poster/fabricated_authority/render.py`, not the retained legacy TeX. Run `sh poster/fabricated_authority/build.sh` to build and validate both variants. Current PDFs each have 3 embedded fonts, minimum 21 pt text, vector charts, and exact nominal 610 × 850 mm pages.
+
+A distinct `poster/fabricated_authority_mockup/MOCKUP_NOT_FOR_SUBMISSION.pdf` contains three arbitrary pink fabricated examples. Every example says it was not measured, with non-submission warnings in both header and footer. No fabricated value is in the evidence-based poster, paper, or experimental records. The paper PDF remains byte-for-byte unchanged. This mockup must not be treated as research evidence.
+
+`docs/PRESENTATION_GUIDE.md` provides a beginner explanation, a symposium-style talk, a short poster pitch and Q&A. Measured headline counts were rechecked against raw records. The user-facing explanation uses only measured numbers.
+
 ## December 5 update
 
 The current Fabricated Authority PDF has **4 body + 1 references + 1 appendix pages**, within the official short-paper limit. Its new evidence-boundaries section explicitly lists all missing evaluations rather than claiming the weaknesses are experimentally resolved. The earlier 3-body-page build described below is superseded.
