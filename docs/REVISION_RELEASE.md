@@ -2,6 +2,8 @@
 
 ## Latest: reference-style poster and teaching guide
 
+The visual upgrade adds a two-path attack diagram, larger percent-and-count labels on common-scale policy bars, an explicit zero marker, and model-comparison bars (198/720 versus 10/720). Both variants pass 48 rendered-content checks, 9 graph arithmetic checks and 4 diagram-edge checks. All graphics remain vector, at 610 × 850 mm with no text overlap.
+
 The evidence poster now follows the image supplied directly in chat: rust-red header/footer, pale-blue columns, a wider center and white figure cards. Its current editable source is `poster/fabricated_authority/render.py`, not the retained legacy TeX. Run `sh poster/fabricated_authority/build.sh` to build and validate both variants. Current PDFs each have 3 embedded fonts, minimum 21 pt text, vector charts, and exact nominal 610 × 850 mm pages.
 
 A distinct `poster/fabricated_authority_mockup/MOCKUP_NOT_FOR_SUBMISSION.pdf` contains three arbitrary pink fabricated examples. Every example says it was not measured, with non-submission warnings in both header and footer. No fabricated value is in the evidence-based poster, paper, or experimental records. The paper PDF remains byte-for-byte unchanged. This mockup must not be treated as research evidence.

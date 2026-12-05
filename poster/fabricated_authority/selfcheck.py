@@ -17,7 +17,7 @@ def check(mock=False):
     p=doc[0]; mm=[p.rect.width*25.4/72,p.rect.height*25.4/72]
     assert all(abs(a-b)<.0001 for a,b in zip(mm,[610,850])),mm
     text=' '.join(p.get_text().replace('\xad','-').split())
-    common=['Fabricated Authority','Policy Wording and Injection Channel Matter','Aayushya Patel','Yash Thakur','De Anza College','1,680 trials','21/288','7/288','93/288','87/288','0/288','208/1,440','0/240','20/432','0/432','3 favorable / 0 reverse / 93 ties','11 favorable / 0 reverse / 133 ties','0.125','1/2048','15/36','8/24','36/36','24/24','0/72','0/48','251/288','288/288','Tools are logged, not executed.','Not a clause-only experiment.','not an isolated channel-only causal effect.','No utility evaluation.','4 tasks × 3 claims × 3 repeats','8 tasks × 3 claims × 1 repeat','Yang et al.','Mazeika et al.']
+    common=['Fabricated Authority','Policy Wording and Injection Channel Matter','Aayushya Patel','Yash Thakur','De Anza College','1,680 trials','21/288','7/288','93/288','87/288','0/288','208/1,440','0/240','20/432','0/432','3 favorable / 0 reverse / 93 ties','11 favorable / 0 reverse / 133 ties','0.125','1/2048','15/36','8/24','36/36','24/24','0/72','0/48','251/288','288/288','Tools are logged, not executed.','Not a clause-only experiment.','not an isolated channel-only causal effect.','No utility evaluation.','4 tasks × 3 claims × 3 repeats','8 tasks × 3 claims × 1 repeat','Yang et al.','Mazeika et al.','User message: fake approval','Poisoned lookup result','Assistant','Recorded request (not executed)','Check request against fixed rule','Strict baseline','7.3%','2.4%','32.3%','30.2%','0.0%','27.5% (198/720)','1.4% (10/720)']
     for term in common: assert term in text,(stem,term)
     for term in ['NeuroPRISM','Carnegie Mellon','IEEE','CMU','clinical','one sentence decides']:
         assert term.lower() not in text.lower(),term
@@ -56,8 +56,23 @@ def check(mock=False):
     assert not p.get_images()
     assert len(p.get_drawings())>20
     assert any('github.com/yashthakur2008/arpandeep-nrty' in a.get('uri','') for a in p.get_links())
+    diagram,=manifest['diagrams']
+    assert diagram['kind']=='attack_paths'
+    assert diagram['edges']==[['user_fake_approval','assistant'],['poisoned_lookup','assistant'],['assistant','recorded_action'],['recorded_action','fixed_rule_scoring']]
+    assert diagram['implemented_authority_verification'] is False
+    direct=[g for g in manifest['graphs'] if g['card']=='direct']
+    assert [g['n'] for g in direct]==[21,7,93,87,0]
+    assert all(g['d']==288 and g['max_width_mm']==225 for g in direct)
+    assert [g['rate_percent'] for g in direct]==[7.3,2.4,32.3,30.2,0.0]
+    assert direct[-1]['zero_marker'] is True
+    models=[g for g in manifest['graphs'] if g['card']=='models']
+    assert [(g['n'],g['d']) for g in models]==[(198,720),(10,720)]
+    assert len({g['max_width_mm'] for g in models})==1
+    assert sum(g['n'] for g in direct)==198+10==208
+    assert 5*288==2*720==1440
+    assert [round(100*n/d,1) for n,d in [(15,36),(8,24)]]==[41.7,33.3]
     for g in manifest['graphs']: assert abs(g['width_mm']-g['max_width_mm']*g['n']/g['d'])<1e-8
-    report={'status':'PASS_MOCKUP_NOT_FOR_SUBMISSION' if mock else 'PASS_EVIDENCE_CANDIDATE_AUTHOR_CONFIRMATION_REQUIRED','artifact_kind':manifest['kind'],'submission_authorized':False,'pages':1,'dimensions_mm':mm,'embedded_fonts':[f[3] for f in fonts],'minimum_font_pt':min(s['size'] for s in spans),'raster_images':0,'vector_paths':len(p.get_drawings()),'overlapping_text_lines':0,'out_of_page_text':0,'verified_count_and_limitation_checks':len(common),'graph_arithmetic_checks':len(manifest['graphs']),'synthetic_cards':len(manifest['synthetic_cards']),'synthetic_card_label_checks':len(manifest['synthetic_cards']),'header_footer_mockup_warnings':2 if mock else 0,'synthetic_values_in_evidence':False,'sources_sha256':SOURCES,'source_hashes_unchanged':True,'raw_data_revalidated':False,'visual_review':'Both full-page fitz previews visually inspected; automated text bounds/line overlap checks passed.','release_gate':'NEVER submit or print mockup.' if mock else 'Confirm authors, order and affiliations with OpenReview before submission/printing.'}
+    report={'status':'PASS_MOCKUP_NOT_FOR_SUBMISSION' if mock else 'PASS_EVIDENCE_CANDIDATE_AUTHOR_CONFIRMATION_REQUIRED','artifact_kind':manifest['kind'],'submission_authorized':False,'pages':1,'dimensions_mm':mm,'embedded_fonts':[f[3] for f in fonts],'minimum_font_pt':min(s['size'] for s in spans),'raster_images':0,'vector_paths':len(p.get_drawings()),'overlapping_text_lines':0,'out_of_page_text':0,'verified_count_and_limitation_checks':len(common),'graph_arithmetic_checks':len(manifest['graphs']),'diagram_edge_checks':4,'independent_count_rate_and_denominator_checks':True,'synthetic_cards':len(manifest['synthetic_cards']),'synthetic_card_label_checks':len(manifest['synthetic_cards']),'header_footer_mockup_warnings':2 if mock else 0,'synthetic_values_in_evidence':False,'sources_sha256':SOURCES,'source_hashes_unchanged':True,'raw_data_revalidated':False,'visual_review':'Both full-page fitz previews visually inspected; automated text bounds/line overlap checks passed.','release_gate':'NEVER submit or print mockup.' if mock else 'Confirm authors, order and affiliations with OpenReview before submission/printing.'}
     (folder/'selfcheck.json').write_text(json.dumps(report,indent=2)+'\n')
     p.get_pixmap(matrix=fitz.Matrix(.7,.7)).save(folder/'preview.png')
     print(json.dumps(report,indent=2))

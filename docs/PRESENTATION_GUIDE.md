@@ -88,6 +88,13 @@ This is the practical warning: a paragraph in the assistant's instructions is no
 
 ## How to use the poster
 
+### Explaining the new diagrams
+
+- **Attack-path diagram:** follow the arrows from either a false approval in a user's message or a poisoned policy-lookup response. Both paths lead to an assistant requesting an action. The last step is the test's rule check, not real execution. The two paths represent different test procedures, not a perfectly controlled comparison of the source alone.
+- **Policy chart:** bar lengths show the percentage of prohibited requests, and labels retain the actual counts. Compare strict with augmented first. A zero marker means no observed violations, not a guarantee of safety.
+- **Model comparison:** across the main attacked conditions, GPT-4o-mini had 198/720 prohibited requests (27.5%), while Claude Haiku-4.5 had 10/720 (about 1.4%). This describes these models in these tasks and policy conditions, not an overall ranking of their capabilities or safety.
+
+
 Start at the title and give the records example. Briefly point to the left-column methods. Spend most time on the middle results, especially strict versus augmented and the poisoned-lookup failure. Finish at the right-column limitations and conclusion. Do not read the abstract line by line. Pause after the main contrast and ask, “Would it help if I showed what we counted as a violation?”
 
 For a walk-up visitor, use this 30-second version:

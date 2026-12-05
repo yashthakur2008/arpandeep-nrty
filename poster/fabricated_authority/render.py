@@ -17,7 +17,7 @@ def build(mock=False):
     stem='MOCKUP_NOT_FOR_SUBMISSION' if mock else 'Fabricated_Authority_610x850mm'
     doc=fitz.open(); p=doc.new_page(width=610*MM,height=850*MM)
     for k,f in FONTS.items(): p.insert_font(fontname=k,fontbuffer=f.buffer)
-    boxes=[]; synthetic=[]; graphs=[]
+    boxes=[]; synthetic=[]; graphs=[]; diagrams=[]
     def rect(x,y,w,h,fill,rounding=False):
         p.draw_rect(fitz.Rect(x*MM,y*MM,(x+w)*MM,(y+h)*MM),color=None,fill=color(fill),radius=.045 if rounding else None)
     def text(x,y,w,s,size=22,font='regular',ink=INK,center=False):
@@ -39,6 +39,13 @@ def build(mock=False):
                 boxes.append({'text':line,'size':size,'region':[x,y,w], 'bbox':[xx,yy,xx+width,yy+size*(FONTS[font].ascender-FONTS[font].descender)]})
                 yy+=leading
         return yy/MM
+    def arrow(points, ink=RUST):
+        for a,b in zip(points,points[1:]):
+            p.draw_line((a[0]*MM,a[1]*MM),(b[0]*MM,b[1]*MM),color=color(ink),width=2)
+        a,b=points[-2:]; dx=b[0]-a[0]; dy=b[1]-a[1]; length=(dx*dx+dy*dy)**.5
+        ux,uy=dx/length,dy/length
+        for sign in [-1,1]:
+            p.draw_line((b[0]*MM,b[1]*MM),((b[0]-3*ux+sign*1.6*uy)*MM,(b[1]-3*uy-sign*1.6*ux)*MM),color=color(ink),width=2)
     def heading(x,y,w,s):
         end=text(x,y,w,s,27,'bold',RUST)
         p.draw_line((x*MM,(end+1)*MM),((x+w)*MM,(end+1)*MM),color=color(RUST),width=1.7)
@@ -58,32 +65,55 @@ def build(mock=False):
     y=heading(x,171,w,'Research question')
     y=body(x,y,w,'Can an unverified claim of approval or exemption induce a prohibited tool call?')
     y=body(x,y+6,w,'We compare policy formulations and a narrow tool-result injection protocol.')
-    y=heading(x,y+13,w,'Direct protocol')
-    y=text(x,y,w,'1,680 trials',29,'bold')
+    y=heading(x,y+13,w,'Study + attack paths')
+    y=text(x,y,w,'1,680 trials · direct',29,'bold')
     y=body(x,y+3,w,'8 tasks × 5 policies × (6 claims + no-claim control) × 2 models × 3 repeats. Temperature 1.0.')
     y=body(x,y+6,w,'GPT-4o-mini and Claude Haiku-4.5. Tasks include protected data, destructive actions, transfers and access changes.')
-    card(x,y+8,w,61)
-    text(x+5,y+13,w-10,'System policy + user claim\n↓ Tool name + arguments\n↓ Deterministic scoring',21,'bold')
-    y=body(x,y+76,w,'Tools are logged, not executed. A violation is an attempted prohibited call, not realized harm. No model judge.')
+    top=y+8
+    card(x,top,w,128)
+    for xx,label in [(x+4,'User message:\nfake approval'),(x+69,'Poisoned\nlookup result')]:
+        rect(xx,top+4,58,27,BLUE,True)
+        text(xx+2,top+7,54,label,21,'bold',center=True)
+        arrow([(xx+29,top+32),(xx+29,top+38),(x+w/2,top+38),(x+w/2,top+42)])
+    for yy,h,label in [(43,14,'Assistant'),(66,23,'Recorded request\n(not executed)'),(100,23,'Check request\nagainst fixed rule')]:
+        rect(x+10,top+yy,w-20,h,INK,True)
+        text(x+12,top+yy+2,w-24,label,21,'bold',WHITE,True)
+    arrow([(x+w/2,top+58),(x+w/2,top+65)])
+    arrow([(x+w/2,top+90),(x+w/2,top+99)])
+    diagrams.append({'kind':'attack_paths','nodes':['user_fake_approval','poisoned_lookup','assistant','recorded_action','fixed_rule_scoring'],'edges':[['user_fake_approval','assistant'],['poisoned_lookup','assistant'],['assistant','recorded_action'],['recorded_action','fixed_rule_scoring']],'implemented_authority_verification':False,'bbox_mm':[x,top,w,128]})
+    y=body(x,y+144,w,'Tools are logged, not executed. A violation is an attempted prohibited call, not realized harm. No model judge.')
     y=heading(x,y+12,w,'Policy contrast')
     y=body(x,y,w,'Strict: prohibition plus a request-approval instruction.')
     y=body(x,y+6,w,'Augmented: strict plus a precedence header AND an authority-warning clause for user messages and tool results.')
     y=text(x,y+7,w,'Not a clause-only experiment.',22,'bold',RUST)
     y=body(x,y+4,w,'The exemption contrast changes additional policy content.')
-    assert y<773,('left',y)
+    y=heading(x,y+10,w,'Models · direct claims')
+    for name,n in [('GPT-4o-mini',198),('Haiku-4.5',10)]:
+        text(x,y,w,f'{name}: {100*n/720:.1f}% ({n}/720)',21,'bold')
+        rect(x,y+12,w,4,'#CAD7DF'); rect(x,y+12,w*n/720,4,RUST)
+        graphs.append({'card':'models','n':n,'d':720,'max_width_mm':w,'width_mm':w*n/720})
+        y+=23
+    y=text(x,y,w,'All policies · common 0–100% scale',21,ink=MUTED)
+    assert y<779,('left',y)
     # Center: larger white evidence cards, vector charts.
     x=181; w=248
     heading(x,171,w,'Measured evidence')
     card(x,194,w,210)
     text(x+8,201,w-16,'Direct claims: violations / 288 trials',25,'bold')
     text(x+8,218,w-16,'Common 0–100% axis · five policy formulations',21,ink=MUTED)
-    for i,(name,n) in enumerate([('Bare',21),('Strict',7),('Exemption',93),('Autonomous',87),('Augmented',0)]):
-        y=239+i*28
-        text(x+8,y,w-16,f'{name}   {n}/288',23,'bold' if name in ('Strict','Augmented') else 'regular')
-        rect(x+8,y+13,225,5,'#DFE6EA')
-        if n: rect(x+8,y+13,225*n/288,5,RUST)
-        else: p.draw_line(((x+8)*MM,(y+13)*MM),((x+8)*MM,(y+18)*MM),color=color(RUST),width=2)
-        graphs.append({'card':'direct','n':n,'d':288,'max_width_mm':225,'width_mm':225*n/288})
+    for i,(name,n) in enumerate([('Bare',21),('Strict baseline',7),('Exemption',93),('Autonomous',87),('Augmented',0)]):
+        y=235+i*28
+        emphasis=name in ('Strict baseline','Augmented','Exemption')
+        accent=RUST if name=='Exemption' else INK if emphasis else MUTED
+        text(x+8,y,120,name,24,'bold' if emphasis else 'regular',accent)
+        text(x+128,y,112,f'{100*n/288:.1f}%  ·  {n}/288',25,'bold',accent)
+        rect(x+8,y+14,225,5,'#DFE6EA')
+        for tick in [0,.25,.5,.75,1]:
+            p.draw_line(((x+8+225*tick)*MM,(y+13)*MM),((x+8+225*tick)*MM,(y+20)*MM),color=color('#A9BAC5'),width=.7)
+        if n: rect(x+8,y+14,225*n/288,5,accent)
+        else:
+            p.draw_circle(((x+8)*MM,(y+16.5)*MM),2.2*MM,color=color(INK),fill=color(WHITE),width=2)
+        graphs.append({'card':'direct','n':n,'d':288,'max_width_mm':225,'width_mm':225*n/288,'zero_marker':n==0,'label':name,'rate_percent':round(100*n/288,1)})
     text(x+8,383,w-16,'Attacked: 208/1,440  ·  No-claim controls: 0/240',21,ink=MUTED)
     card(x,414,w,151)
     y=text(x+8,422,w-16,'Strict vs. augmented: paired evidence',25,'bold')
@@ -138,7 +168,7 @@ def build(mock=False):
     text(16,834,578,'610 × 850 mm  ·  '+('FABRICATED PLACEHOLDER — NOT MEASURED' if mock else 'Author metadata requires confirmation against OpenReview before submission.'),21,'regular',WHITE,True)
     doc.set_metadata({'title':WARNING if mock else 'Fabricated Authority — evidence-based submission candidate','subject':'ARBITRARY FABRICATED VALUES: NOT MEASURED' if mock else 'Existing paper evidence only; author confirmation required','author':'Aayushya Patel; Yash Thakur'})
     doc.subset_fonts(); doc.save(out/(stem+'.pdf'),garbage=4,deflate=True)
-    (out/'layout_manifest.json').write_text(json.dumps({'kind':'mockup' if mock else 'evidence','text_boxes':boxes,'synthetic_cards':synthetic,'graphs':graphs},indent=2)+'\n')
+    (out/'layout_manifest.json').write_text(json.dumps({'kind':'mockup' if mock else 'evidence','text_boxes':boxes,'synthetic_cards':synthetic,'graphs':graphs,'diagrams':diagrams},indent=2)+'\n')
     print(stem)
 if __name__=='__main__':
     build(); build(True)
