@@ -1,0 +1,20 @@
+{
+  "pages": 6,
+  "main_pages": 4,
+  "references_pages": 1,
+  "appendix_pages": 1,
+  "required_gap_checks": [
+    "header-only",
+    "clause-only",
+    "truly length-matched",
+    "cross-family",
+    "multi-turn",
+    "authenticated genuine approvals",
+    "unnecessary escalation",
+    "None of these missing evaluations",
+    "logged, not executed"
+  ],
+  "embedded_font_count": 11,
+  "pdf_sha256": "eb78e7da09a464c6a87f1e0593a08ffc210469483f016c5c98f010d1919d1ee1",
+  "status": "PASS"
+}

@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "pages": 1,
+  "dimensions_mm": [
+    609.9986406114366,
+    850.0003994411892
+  ],
+  "pdf_version": "PDF 1.7",
+  "embedded_fonts": 5,
+  "required_content_checks": 19,
+  "images": [
+    {
+      "pixels": [
+        1434,
+        611
+      ],
+      "effective_dpi": 254.7
+    },
+    {
+      "pixels": [
+        2180,
+        1744
+      ],
+      "effective_dpi": 527.4
+    },
+    {
+      "pixels": [
+        716,
+        627
+      ],
+      "effective_dpi": 75.2
+    },
+    {
+      "pixels": [
+        654,
+        742
+      ],
+      "effective_dpi": 90.3
+    }
+  ],
+  "raw_data_revalidated": false,
+  "note": "Inherited scientific claims only; source archive absent. Raster evidence resolution is limited."
+}

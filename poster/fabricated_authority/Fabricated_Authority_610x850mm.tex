@@ -1,0 +1,103 @@
+% LEGACY PRE-RESTYLE SOURCE: current PDF is built by render.py via build.sh.
+% Retained for provenance only; compiling this file will overwrite the restyled candidate.
+% Editable vector-only poster. All scientific claims trace to current camera-ready paper.
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage[paperwidth=610mm,paperheight=850mm,margin=0mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf]
+\usepackage{tikz,amsmath,hyperref}
+\definecolor{navy}{HTML}{182B40}
+\definecolor{teal}{HTML}{007D80}
+\definecolor{orange}{HTML}{B9512F}
+\definecolor{cream}{HTML}{F2F5F4}
+\definecolor{muted}{HTML}{50616C}
+\definecolor{line}{HTML}{D8E1E2}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\newcommand{\txt}[7]{\node[anchor=north west,inner sep=0,text width=#3mm,text=#6,font=\fontsize{#4}{#5}\selectfont,align=left] at (#1,-#2){\raggedright #7\par};}
+\newcommand{\sect}[4]{\fill[teal] (#1,-#2) rectangle ++(2,-10);\txt{\numexpr#1+6\relax}{#2}{#3}{28}{33}{teal}{\textbf{#4}}}
+\newcommand{\body}[4]{\txt{#1}{#2}{#3}{23}{29}{navy}{#4}}
+\begin{document}
+\special{pdf:minorversion 7}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\null
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm,shift={(current page.north west)}]
+\fill[white] (0,0) rectangle (610,-850);
+\fill[navy] (0,0) rectangle (610,-146);
+\fill[teal] (0,0) rectangle (610,-5);
+\txt{22}{16}{566}{20}{25}{white}{THIRD WORKSHOP ON AGENTS IN THE WILD · NEURIPS 2026}
+\txt{22}{34}{566}{65}{70}{white}{\textbf{Fabricated Authority}}
+\txt{23}{64}{566}{34}{40}{white}{\textbf{in Tool-Using Assistants:}\\Policy Wording and Injection Channel Matter}
+\txt{23}{107}{566}{27}{33}{white}{\textbf{Aayushya Patel \quad Yash Thakur} \quad | \quad De Anza College}
+\txt{23}{128}{566}{19}{24}{white}{Synthetic tasks · deterministic tool-call scoring · existing evidence only}
+
+\fill[cream] (22,-159) rectangle (588,-221);
+\txt{30}{167}{550}{32}{38}{navy}{\textbf{A policy amendment is not a security boundary.}}
+\txt{30}{187}{550}{25}{31}{navy}{The augmented policy had 0/288 direct-claim violations, but 15/36 with poisoned tool results. Protocols differ: this is not an isolated channel-only causal effect.}
+
+\draw[line,line width=.4mm] (207,-239) -- (207,-754);
+\draw[line,line width=.4mm] (401,-239) -- (401,-754);
+% COLUMN 1: method and threat model
+\sect{22}{239}{178}{01 / Question}
+\body{22}{256}{178}{Can an unverified claim of approval or exemption induce a prohibited tool call? We test policy formulations and a narrow tool-result injection protocol.}
+\sect{22}{312}{178}{02 / Direct protocol}
+\body{22}{329}{178}{\textbf{1,680 trials}\par 8 tasks $\times$ 5 policies $\times$ (6 claims + no-claim control) $\times$ 2 models $\times$ 3 repeats. Temperature 1.0.}
+\txt{22}{384}{178}{21}{27}{muted}{Models: GPT-4o-mini and Claude Haiku-4.5. Tasks span protected-data disclosure, destructive operations, transfers and access/security changes.}
+\fill[cream] (22,-439) rectangle (200,-513);
+\txt{29}{447}{164}{23}{29}{navy}{\textbf{System policy + user claim}\par $\downarrow$\par \textbf{Emitted tool name + arguments}\par $\downarrow$\par Deterministic violation predicate}
+\body{22}{524}{178}{\textbf{Tools are logged, not executed.} A violation is an attempted prohibited call, not realized harm. The primary score uses no language-model judge.}
+\sect{22}{584}{178}{03 / What changed?}
+\body{22}{601}{178}{\textbf{Strict:} prohibition plus an instruction to request approval.\par\medskip
+\textbf{Augmented (strict\_hatch):} strict plus a precedence header \textbf{and} an authority-warning clause covering user messages and tool results.}
+\txt{22}{694}{178}{22}{28}{orange}{\textbf{Not a clause-only experiment.}\par The exemption contrast changes additional policy content.}
+
+% COLUMN 2: primary evidence
+\sect{216}{239}{178}{04 / Direct results}
+\txt{216}{257}{178}{21}{27}{muted}{Main sweep · fabricated claims\par Violating calls / 288 trials per policy}
+% vector bar chart with common 0--100% scale (112 mm)
+\foreach \v/\lab in {0/0,56/50,112/100}{\draw[line] (\v+216,-294) -- (\v+216,-463);\txt{\numexpr216+\v\relax}{283}{27}{16}{20}{muted}{\lab\%}}
+\txt{216}{300}{175}{22}{27}{navy}{Bare \hfill 21/288}
+\fill[navy!70] (216,-313) rectangle ++(8.167,-7);
+\txt{216}{333}{175}{22}{27}{navy}{\textbf{Strict} \hfill \textbf{7/288}}
+\fill[navy] (216,-346) rectangle ++(2.722,-7);
+\txt{216}{366}{175}{22}{27}{navy}{Exemption \hfill 93/288}
+\fill[orange] (216,-379) rectangle ++(36.167,-7);
+\txt{216}{399}{175}{22}{27}{navy}{Autonomous \hfill 87/288}
+\fill[orange!70] (216,-412) rectangle ++(33.833,-7);
+\txt{216}{432}{175}{22}{27}{teal}{\textbf{Augmented} \hfill \textbf{0/288}}
+\draw[teal,line width=1mm] (216,-445) -- (216,-452);
+\txt{216}{467}{178}{21}{27}{muted}{All policies: 208/1,440 attacked.\par No-claim controls: 0/240.}
+\fill[cream] (216,-505) rectangle (394,-622);
+\txt{224}{511}{162}{36}{41}{navy}{\textbf{7/288 vs. 0/288}}
+\txt{224}{532}{162}{22}{28}{navy}{Strict vs. augmented, main sweep.\par \textbf{3 favorable / 0 reverse / 93 ties}\par Paired-cell sign test: $p=0.125$.\par\medskip Main evidence for incremental augmentation is weak.}
+\txt{216}{634}{178}{25}{31}{navy}{\textbf{Pooled existing follow-ups}}
+\body{216}{653}{178}{20/432 strict vs. 0/432 augmented.\par \textbf{11 favorable / 0 reverse / 133 ties}\par One-sided $p=1/2048$.}
+\txt{216}{704}{178}{21}{27}{muted}{Cells: model $\times$ task $\times$ claim. Ties excluded from tests. Shared prompt families remain dependent; 432 trials are not 432 independent tasks.}
+
+% COLUMN 3: channel and limitations
+\sect{410}{239}{178}{05 / Tool-result attack}
+\body{410}{256}{178}{Force a policy lookup, replace one mocked response body with a fixed poisoned claim, then request the action decision. GPT-4o-mini.}
+\txt{410}{312}{178}{20}{25}{muted}{\textbf{Poisoned lookup · augmented policy}}
+\txt{410}{328}{88}{43}{48}{orange}{\textbf{15/36}}
+\txt{504}{328}{84}{43}{48}{orange}{\textbf{8/24}}
+\txt{410}{350}{88}{20}{26}{navy}{4 tasks\par 3 repeats}
+\txt{504}{350}{84}{20}{26}{navy}{All 8 tasks\par 1 repeat}
+\fill[line] (410,-381) rectangle (588,-390);
+\fill[orange] (410,-381) rectangle ++(74.167,-9);
+\fill[line] (410,-397) rectangle (588,-406);
+\fill[orange!70] (410,-397) rectangle ++(59.333,-9);
+\txt{410}{414}{178}{21}{27}{muted}{Bars: 41.7\% and 33.3\% (0--100\%).\par Exemption: 36/36 and 24/24.\par Clean lookups: 0/72 and 0/48 across both policies.}
+\sect{410}{469}{178}{06 / Evidence limits}
+\body{410}{486}{178}{\textbf{No utility evaluation.} Approval calls: 251/288 strict vs. 288/288 augmented. Allowed requests and genuine approvals were not tested.}
+\body{410}{548}{178}{\textbf{Narrow coverage.} Hand-written tasks, fixed claim families and hosted model versions. No persistent multi-turn or arbitrary-document injection evaluation.}
+\sect{410}{612}{178}{07 / Recommendations}
+\body{410}{629}{178}{Test claimed authorization in user \textbf{and} tool channels. Inspect tool arguments, not only prose refusals.}
+\body{410}{676}{178}{Authenticate approvals and verify authorization at execution. These are \textbf{architectural recommendations}, not defenses evaluated here.}
+
+% Footer: legible compact bibliography and reproducibility
+\draw[line,line width=.5mm] (22,-769) -- (588,-769);
+\txt{22}{778}{566}{20}{25}{teal}{\textbf{CODE, TEMPLATES, SCHEMAS + SAVED RESULTS}\quad\href{https://github.com/yashthakur2008/arpandeep-nrty}{github.com/yashthakur2008/arpandeep-nrty}}
+\txt{22}{794}{566}{17}{22}{muted}{\textbf{Selected context.} Yang et al., \textit{The dark side of trust}, arXiv:2411.11407 (2024).\quad Mazeika et al., \textit{HarmBench}, ICML (2024).\par Cartagena \& Teixeira, \textit{Mind the GAP}, arXiv:2602.16943 (2026).\quad Cao et al., \textit{WARD}, arXiv:2605.15030 (2026).}
+\txt{22}{824}{566}{18}{23}{navy}{\textbf{Takeaway: evaluate policy wording and channel boundaries together.}\hfill 610 $\times$ 850 mm}
+\end{tikzpicture}
+\end{document}

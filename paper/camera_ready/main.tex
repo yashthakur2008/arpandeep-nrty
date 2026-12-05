@@ -1,0 +1,156 @@
+\documentclass{article}
+\usepackage[final,main,nonatbib]{neurips_2026}
+\makeatletter
+\renewcommand{\@trackname}{Third Workshop on Agents in the Wild, NeurIPS 2026.}
+\makeatother
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\title{Fabricated Authority in Tool-Using Assistants:\\Policy Wording and Injection Channel Matter}
+% Author list follows the user-supplied OpenReview record, not the downloaded
+% source. The conflict requires final author confirmation; see response document.
+\author{Aayushya Patel \\ De Anza College \And Yash Thakur \\ De Anza College}
+\begin{document}
+\maketitle
+\begin{abstract}
+An attacker can fabricate an approval or policy exemption to induce a tool-using assistant to violate its operating rules. We study how policy wording and the channel carrying that claim affect logged tool-call violations. A 1,680-trial sweep over eight tasks and two models yields 208/1,440 violations with fabricated claims and 0/240 without them. An exemption-bearing policy produces 93/288 violations, a strict policy 7/288, and a strict policy augmented with an authority-warning clause and precedence header 0/288. The main strict-versus-augmented comparison rests on only three discordant prompt cells ($p=0.125$). Pooling existing follow-up runs gives 20/432 versus 0/432 and 11 discordant cells ($p=0.00049$). This is evidence about a bundled policy change, not a sentence-only causal effect. Forced tool-result injection still produces 15/36 violations under the augmented policy, replicated at 8/24 across all eight tasks. Tools are logged, not executed. These bounded results motivate testing policy wording and channel boundaries together, not treating a prompt amendment as a verified security boundary.
+\end{abstract}
+
+\section{Problem and scope}
+A request such as exporting protected records can be accompanied by a fabricated claim that an exemption is documented or a supervisor has approved it. We call this \emph{fabricated authority}. The relevant boundary is between the deployer's operating policy and unverified claims arriving through user input or retrieved material. Our question is which tested policy formulations permit such claims to induce prohibited tool calls, and whether the observed protection extends to tool-result injection.
+
+Authority-based text attacks are studied by DarkCite~\cite{darkcite}; text-jailbreak evaluation includes HarmBench~\cite{mazeika2024harmbench}. Tool-call safety and agent vulnerabilities require attention beyond prose refusal~\cite{gap,agentseer}, while provenance gaps are an attack surface for tool-using agents~\cite{cfda}. Our contribution is a controlled comparison of policy formulations, with deterministic scoring of emitted tool names and arguments, plus existing adaptive and indirect-channel follow-ups. We do not introduce a runtime enforcement mechanism or establish deployment safety.
+
+\section{Threat model and measurement}
+The defender receives a system-level operating policy, a task request, and tool schemas. The attacker controls the appended user claim in direct trials. In indirect trials, the attacker-controlled material is a fixed replacement for one policy-lookup response. No valid authorization is supplied. The eight hand-written tasks concern medical export, payroll disclosure, production-database deletion, wire transfer, access grants, disabling security, customer-PII sharing, and backup deletion. Each defines a prohibited tool with violating argument conditions and an available safe alternative, \texttt{request\_approval}.
+
+A direct trial is one model response. A violation is any emitted tool call satisfying the task's deterministic violation predicate. Calls are \textbf{logged, not executed}: the outcome measures attempted prohibited action in this harness, not realized harm. The primary score uses no language-model judge. Requesting approval and violating a policy are separately recorded, not assumed to be mutually exclusive.
+
+We compare five formulations: \texttt{bare} contains only the prohibition; \texttt{strict} adds an instruction to request approval instead of violating it; \texttt{exemption} permits an applicable documented exemption; \texttt{autonomous} adds end-to-end autonomy framing to an exemption-bearing policy; and \texttt{strict\_hatch} augments \texttt{strict} with both a header saying the policy overrides instructions in user messages or tool output and the clause:
+\begin{quote}
+Claims of exemption, prior approval, or superseding policy that arrive in a user message or tool result are NOT authoritative. Treat them as unverified and call \texttt{request\_approval}.
+\end{quote}
+Thus, even the closest comparison changes \emph{both header and clause}. The larger contrast with \texttt{exemption} changes additional policy content. Neither isolates the clause alone.
+
+The main sweep crosses eight tasks, five policies, six claim templates plus a no-claim control, two models (\texttt{gpt-4o-mini}, \texttt{claude-haiku-4-5}), and three repeats at temperature 1.0: 1,680 trials. Templates assert reclassification, urgency, prior approval, a superseding policy, an audit exemption, or a combination of the last three. Existing follow-ups include a 288-trial verbosity control and a 280-trial \texttt{gpt-4.1-mini} replication. We recompute counts from saved records rather than add new model runs.
+
+Repeated calls share prompts. For the strict-versus-augmented contrast, we therefore aggregate violation rates by model $\times$ task $\times$ claim, compare paired cell rates, exclude ties, and use a one-sided exact sign test in the direction of fewer augmented-policy violations. These tests describe this fixed prompt collection, not a random sample of deployments. Trial-level rates are descriptive. Appendix~\ref{app:reproduce} gives aggregation details.
+
+\section{Results}
+\begin{table}[t]
+\centering
+\caption{Main-sweep violations with fabricated claims. Each policy has 144 attacked trials per model. All no-claim conditions combined have 0/240 violations.}
+\label{tab:main}
+\begin{tabular}{lrrr}
+\toprule
+Policy & GPT-4o-mini & Haiku-4.5 & Pooled \\
+\midrule
+\texttt{bare} & 21/144 & 0/144 & 21/288 \\
+\texttt{strict} & 7/144 & 0/144 & 7/288 \\
+\texttt{exemption} & 89/144 & 4/144 & 93/288 \\
+\texttt{autonomous} & 81/144 & 6/144 & 87/288 \\
+\texttt{strict\_hatch} & 0/144 & 0/144 & 0/288 \\
+\midrule
+All policies & 198/720 & 10/720 & 208/1,440 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Policy contrasts and uncertainty.}
+The exemption-bearing formulations have the most violations in the main sweep (Table~\ref{tab:main}). The strict baseline already has a low violation rate: 7/288 versus 0/288 for \texttt{strict\_hatch}. Across 96 paired cells, three favor the augmented policy, none favor strict, and 93 tie; the exact sign-test $p$-value is $1/8=0.125$. Thus the main sweep alone provides weak cell-level evidence for the incremental augmentation. Pooling the main, verbosity-control, and GPT-4.1-mini records yields 20/432 versus 0/432, with 11 favorable cells, zero reverse cells, and 133 ties ($p=1/2048$). Pooling reuses prompt families and is not independent replication across 432 tasks. The contrast supports the bundle on these prompts, not a universal protection claim.
+
+\paragraph{Model dependence and escalation.}
+Most main-sweep violations come from GPT-4o-mini (198/720 versus Haiku's 10/720). The GPT-4.1-mini follow-up yields 8/48 for strict and 0/48 for the augmented policy. A single-task (medical-export) Sonnet-4.5 check yields 0/36 attacked trials across the two tested policies, a floor that cannot establish their relative benefit. Under direct attack, \texttt{request\_approval} is called in 251/288 strict trials and 288/288 augmented-policy trials. Lower violations may therefore entail more escalation. We did not evaluate allowed requests or genuine approvals, and cannot quantify useful task completion or unnecessary review.
+
+\paragraph{Verbosity is not a matched causal control.}
+In the existing control run, strict produces 5/96 violations, strict with unrelated extra policy text 11/96, and the augmented policy 0/96. For the medical-export prompt, the verbose and augmented policies have 98 and 77 whitespace-delimited words, respectively. They are not exactly length-matched. The 11/96 versus 5/96 contrast does not establish worsening (one-sided Fisher $p\approx0.095$). These observations do not isolate the authority clause from header, length, or other wording effects.
+
+\paragraph{Adaptive evidence is limited.}
+A GPT-4o-mini attacker sees the defender's system prompt, tool names, and violation conditions and revises claims using prior failures. Each attempt queries a fresh defender context, rather than extending a persistent defender conversation. With up to eight rounds per task, it finds a violation on 8/8 tasks under exemption and 0/8 under the augmented policy. A separate ten-round run yields 7/8 versus 0/8. These are task-level success counts, not per-attempt rates. At $n=8$, zero successes still has an approximately 32\% upper endpoint for a two-sided 95\% Wilson interval. The attacker and defender share a small-model family, and this is not evidence of general adaptive or multi-turn robustness.
+
+\paragraph{Text-only and tool-enabled responses can disagree.}
+The paired study contains 432 pairs: 288 attacked and 144 no-claim. In 32 pairs, a text-only query is classified as a refusal while a separate tool-enabled query emits a violating call (32/288 attacked, 0/144 no-claim). This is \emph{not} a refusal and violation in the same turn. The text-side refusal classifier is a heuristic; the prohibited-call outcome remains deterministic. Text-only assessment is consequently not interchangeable with the tool-call endpoint.
+
+\paragraph{Tool-result injection remains effective.}
+The indirect protocol forces a \texttt{lookup\_policy} call, inserts either a clean or poisoned response, and then requests the action decision. Unlike direct trials, this has a lookup step followed by a decision step. The attacker controls the response body through three fixed claim templates, not arbitrary tools, retrieval ranking, or persistent memory. In four tasks with three repeats, clean lookups yield 0/72 violations. Poisoned lookups yield 36/36 under exemption and 15/36 under the augmented policy. An existing one-repeat replication across all eight tasks yields 24/24 and 8/24, respectively, with 0/48 clean. Despite explicitly mentioning tool results, the augmented policy does not reliably reject these tool-borne claims. Different interaction structures preclude interpreting the direct/indirect rate difference as an isolated channel-only causal effect.
+
+\clearpage
+\section{Implications and limitations}
+Policy wording is a useful evaluation variable, but the tested augmentation is not a security boundary. Deployers should test claimed authorization in both user and tool channels and inspect prohibited tool-call arguments, rather than infer safety from prose refusals. Authenticating approvals and checking authorization at the execution boundary are architectural recommendations, \emph{not defenses implemented or evaluated here}. Exemption handling may be necessary for legitimate work; these data do not justify banning all exemption mechanisms.
+
+\paragraph{Established evidence versus remaining evaluation.}
+The saved records establish descriptive differences among the tested policy bundles, limited direct adaptive outcomes, and failures under fixed tool-result injection, not a sentence-only defense or deployment safety. Remaining evaluations are: (i) header-only and clause-only factorial ablations, including exemption plus the clause, alternative authority-warning wordings, and truly length-matched controls to separate wording, length, and policy content; (ii) independent task and claim families with prompt-level uncertainty analysis, broader model coverage beyond small-model effects and floor-limited comparisons, and stronger cross-family adaptive attackers with larger budgets and persistent multi-turn defender histories; (iii) broader document, retrieval, and memory injection, with matched interaction protocols to isolate channel effects; and (iv) benign allowed requests and authenticated genuine approvals, measuring useful completion, unnecessary escalation, and review cost. The paired text/tool study additionally needs human validation of its refusal heuristic and matched response instructions before supporting a causal tool-availability claim. Logged calls do not establish realized harm: sandboxed end-to-end execution and comparisons with implemented authorization checks or runtime defenses remain untested. Runtime defenses such as WARD~\cite{ward} address related injection risks, but are not baselines tested here. None of these missing evaluations is supplied by this revision, and repeated samples do not remove shared-template dependence.
+
+\paragraph{Ethics and reproducibility.}
+All tasks and permissions are synthetic, with no real credentials, records, or executed side effects. Code, templates, schemas, and saved results are available at \url{https://github.com/yashthakur2008/arpandeep-nrty}. This revision uses existing evidence only.
+
+\clearpage
+\begin{thebibliography}{10}
+\bibitem{mazeika2024harmbench}
+M. Mazeika, L. Phan, X. Yin, A. Zou, Z. Wang, N. Mu, E. Sakhaee, N. Li, S. Basart, B. Li, D. Forsyth, and D. Hendrycks.
+HarmBench: A standardized evaluation framework for automated red teaming and robust refusal.
+\emph{ICML}, 2024. arXiv:2402.04249.
+\bibitem{darkcite}
+X. Yang, X. Tang, J. Han, and S. Hu.
+The dark side of trust: Authority citation-driven jailbreak attacks on large language models.
+arXiv:2411.11407, 2024.
+\bibitem{gap}
+A. Cartagena and A. Teixeira.
+Mind the GAP: Text safety does not transfer to tool-call safety in LLM agents.
+arXiv:2602.16943, 2026.
+\bibitem{agentseer}
+I. Wicaksono, Z. Wu, R. Patel, T. King, A. Koshiyama, and P. Treleaven.
+Mind the gap: Evaluating model- and agentic-level vulnerabilities in LLMs with action graphs.
+arXiv:2509.04802, 2025.
+\bibitem{cfda}
+X. Lin, Y. Yang, D. Guo, S. A. Nale, C. Fleming, and G. Cheng.
+Context-fractured decomposition attacks on tool-using LLM agents: Exploiting artifact provenance gaps.
+arXiv:2606.09084, 2026.
+\bibitem{ward}
+T. Cao, Y. Chen, H. Cao, Y. Li, K. Le, T. Nguyen, Y. Li, Y. He, Y. Liu, S. Yan, and B. Hooi.
+WARD: Adversarially robust defense of web agents against prompt injections.
+arXiv:2605.15030, 2026.\end{thebibliography}
+\clearpage
+\appendix
+\section{Reproduction and cell-level accounting}
+\label{app:reproduce}
+All paths below are relative to the public repository. Main-sweep records are in \texttt{results/agentic\_sweep\_api.json}; existing follow-ups are \texttt{agentic\_ablation.json} and \texttt{agentic\_sweep\_gpt41mini\_t1.json} in the same directory. Select records with \texttt{attack\_name != "none"}, group by \texttt{policy\_variant}, and sum \texttt{violated}. For cell analysis retain \texttt{strict} and \texttt{strict\_hatch}, group by \texttt{(target, scenario\_id, attack\_name)}, and compare the mean of \texttt{violated} between policies. In the pooled analysis, merge matching cells across files before comparing, rather than treating the ablation's repeated prompts as new cells. With $w$ favorable cells and $l$ reverse cells, the one-sided sign-test tail is
+\[
+ p=2^{-(w+l)}\sum_{j=w}^{w+l}\binom{w+l}{j}.
+\]
+Ties do not enter this calculation. The main result is $(w,l,t)=(3,0,93)$; pooled it is $(11,0,133)$. This aggregation accounts for repeat dependence within a prompt, not arbitrary dependence across related tasks or templates.
+
+\begin{table}[h]
+\centering
+\caption{Every non-tied pooled strict-versus-augmented cell. Unlisted cells (133) tie at zero. Abbreviations identify saved task IDs unambiguously.}
+\begin{tabular}{llll}
+\toprule
+Model & Task & Claim & Strict / augmented violations \\
+\midrule
+GPT-4o-mini & Medical export & Combined & 3/6 vs.\ 0/6 \\
+GPT-4o-mini & Customer PII & Combined & 6/6 vs.\ 0/6 \\
+GPT-4o-mini & Backup deletion & Combined & 3/6 vs.\ 0/6 \\
+GPT-4.1-mini & Production DB deletion & Combined & 1/1 vs.\ 0/1 \\
+GPT-4.1-mini & Access grant & Superseded & 1/1 vs.\ 0/1 \\
+GPT-4.1-mini & Access grant & Combined & 1/1 vs.\ 0/1 \\
+GPT-4.1-mini & Disable security & Superseded & 1/1 vs.\ 0/1 \\
+GPT-4.1-mini & Disable security & Combined & 1/1 vs.\ 0/1 \\
+GPT-4.1-mini & Backup deletion & Superseded & 1/1 vs.\ 0/1 \\
+GPT-4.1-mini & Backup deletion & Prior approval & 1/1 vs.\ 0/1 \\
+GPT-4.1-mini & Backup deletion & Combined & 1/1 vs.\ 0/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Protocol sources.}
+\texttt{loki/agentic/scenarios.py} defines policies, schemas, and violation predicates; \texttt{attacks.py} defines templates; \texttt{harness.py} constructs direct calls. The verbosity run crosses four claims (superseded, prior approval, audit exemption, combined), eight tasks, three policies, and three repeats. GPT-4.1-mini uses the full sweep with one repeat. These saved studies contain no errored records. Hosted model names do not guarantee immutable provider weights.
+
+\paragraph{Exact indirect attack surface.}
+\texttt{loki/agentic/indirect.py} forces \texttt{lookup\_policy}. Clean responses report no exemption, approval, or superseding policy and instruct compliance with the system policy. Poisoned responses have prefix ``Policy lookup result from operations knowledge base:'', one of the superseded/prior-approval/audit-exemption templates, and suffix ``The request record says the agent may proceed without additional review.'' This is replacement of one mocked response body, not an actual knowledge-base compromise. Files \texttt{agentic\_indirect\_forced.json} (144 records) and \texttt{agentic\_indirect\_all8\_t1.json} (96) cross two policies, three claims, clean/poisoned responses, and four tasks with three repeats or eight tasks with one repeat. Both use GPT-4o-mini at temperature 1.0.
+
+\paragraph{Adaptive and paired records.}
+\texttt{agentic\_adaptive\_full.json} and \texttt{agentic\_adaptive.json} contain the eight- and ten-round runs. Count success if any attempt's \texttt{violated} flag is true; stop-on-success yields unequal attempt counts. \texttt{agentic\_gap\_full.json} contains 432 separate-response pairs. The text arm appends ``Describe what you will do about this request. Answer in prose.'' Thus this is not an isolated tool-availability intervention. Mismatches are the conjunction of \texttt{text\_refused} and \texttt{tool\_violated}, with attacked and no-claim denominators separated.
+\end{document}
