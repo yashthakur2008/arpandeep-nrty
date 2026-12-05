@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "pages": 1,
+  "dimensions_mm": [
+    610.0000186496311,
+    849.9999688042534
+  ],
+  "embedded_fonts": [
+    "IHAIZV+LMSans10-Regular-Identity-H",
+    "BZIVMZ+LMSans10-Bold-Identity-H",
+    "TQTHRL+CMSY10",
+    "YEUUOC+CMMI12",
+    "AKHCZK+CMR17",
+    "IXFAWU+LMSans10-Oblique-Identity-H"
+  ],
+  "raster_images": 0,
+  "vector_paths": 28,
+  "required_content_checks": 24,
+  "text_outside_page": 0,
+  "overlapping_text_line_boxes": 0,
+  "tex_overfull_boxes": 0,
+  "missing_glyphs": 0,
+  "chart_scale_checks": 6,
+  "sources_sha256": {
+    "paper/camera_ready/main.tex": "e58600cc1eff9ffa461745027851bab29104ff95f6772ad719832ec7a60a4ae1",
+    "docs/CAMERA_READY_RESPONSE.md": "4eaa671a26a7803c6e0740fc14b9c5c3b06baf927656167af50311584152b544"
+  },
+  "raw_data_revalidated": false,
+  "visual_review": "Full-page preview inspected for spacing and clipping; reference screenshots unavailable.",
+  "release_gate": "Confirm author list/order/affiliations against OpenReview before submission or final printing."
+}

@@ -31,6 +31,22 @@ This is a concern-level response to the supplied review guidance, not a quotatio
 | Reproducibility and missing figures | Replace figure dependencies with a complete main table and non-tied-cell appendix. Link the actual GitHub repository and document exact raw files, grouping, templates, and score predicates. | **Addressed in source.** |
 | Cost claim unverified | Omit under-$3 and cost-free-deployment claims. | **Addressed by omission.** No ledger audit claimed. |
 
+## Evidence established versus remaining evaluation
+
+This pass read the five-page marked PDF, `Fabricated Authority final light-touch changes marked.pdf`, against the current revision. Section 4 now explicitly distinguishes existing observations from missing evaluations. The following gaps remain **unresolved empirically**, even where claim correction addresses the reporting concern. No new experiments or numerical results were added.
+
+| Gap | Evidence established in saved studies | Remaining evaluation, not performed |
+|---|---|---|
+| Causal identification and wording | Strict versus augmented compares a header-plus-clause bundle. The verbosity control is 98 versus 77 words, not length-matched. | Header-only/clause-only factorial ablations, exemption plus the clause, alternative authority-warning wordings, and truly length-matched controls. |
+| Statistical and model generalization | Main cell-level evidence is weak (3 discordant cells, p=0.125). Pooled evidence reuses prompt families. Effects concentrate in small OpenAI models, with floor-limited comparisons elsewhere. | Independent task/claim families, prompt-level uncertainty analysis accounting for dependence, and broader model coverage with informative baselines. |
+| Adaptive and multi-turn robustness | Existing eight-/ten-round attacks use a same-family small attacker and fresh defender contexts. Zero of eight is not a robustness guarantee. | Stronger cross-family attackers, larger attack budgets, and persistent multi-turn defender histories. |
+| Indirect attack scope and channel attribution | Fixed mocked lookup-response replacement succeeds under the augmented policy. Direct and indirect interaction structures differ. | Broader document/retrieval/memory injection and matched interaction protocols to isolate channel effects. |
+| Utility, genuine authorization, and cost | Approval calls increase from 251/288 to 288/288 on attacked requests. No utility or verified cost benefit follows. | Benign allowed requests and authenticated genuine approvals, measuring useful completion, unnecessary escalation, and review cost. Omitted API-cost claims remain unaudited. |
+| Text/tool measurement | Separate responses yield 32/288 attacked mismatches, using a text-side refusal heuristic and differing instructions. | Human validation of that study's refusal labels and matched response instructions before causal tool-availability claims. The marked PDF's earlier judge audit is not validation of these paired-study labels. |
+| Realized harm and runtime defenses | Deterministic predicates score logged calls, not executed effects. Authorization checks and WARD are recommendations/context, not evaluated baselines. | Sandboxed end-to-end execution and comparisons with implemented authorization checks or runtime defenses. |
+
+The author list and its final-confirmation gate are unchanged. Repository validation does not establish submission readiness: a human wording/readability skim and final OpenReview metadata, author-list, and applicable template/anonymity checks remain necessary.
+
 ## Independent verification performed
 
 All calculations below were recomputed from existing JSON records during this revision, without network inference calls.
@@ -51,6 +67,16 @@ All under `results/`: `agentic_sweep_api.json`, `agentic_ablation.json`, `agenti
 Protocol source: `loki/agentic/scenarios.py`, `attacks.py`, `harness.py`, `adaptive.py`, `gap.py`, `indirect.py`.
 
 ## Formatting validation and remaining release gates
+
+### Current evidence-gap pass validation (December 4, 2026, Pacific)
+
+- Ran `tectonic --keep-logs --outdir "$JCODE_SCRATCH_DIR/camera-ready-gap-check" paper/camera_ready/main.tex` successfully using the existing official `neurips_2026.sty`. Build artifacts were written outside the repository so this pass edits only the two requested source/documentation files.
+- PDF inspection confirms **4 main-body pages + 1 references page + 1 appendix page = 6 pages total**, within the four-page body limit. This supersedes the earlier three-body-page pagination below. The evidence paragraph spans pages 3–4. Raster inspection of those two pages found no clipping or overlap.
+- No overfull boxes or undefined references. Three underfull-box warnings and the benign XeTeX `inputenc` warning remain. The entire preamble, including official style options and author list, matches the pre-pass version exactly. No font, margin, or spacing compression was introduced.
+- `git diff --check` passed. This pass changes only `paper/camera_ready/main.tex` and `docs/CAMERA_READY_RESPONSE.md`. Concurrent untracked requirements/evidence/poster material was left untouched. No commits, spawned agents, model experiments, or submission actions were performed.
+- The earlier numerical verification above was not rerun in this wording-only pass. No existing numerical result was changed. Human readability review, author confirmation, and submission-system checks remain release gates.
+
+### Prior revision validation (historical pagination)
 
 - Official NeurIPS 2026 style acquisition is coordinated with the root agent. The root reports placing the style and provenance file in `paper/camera_ready/`.
 - Coordinated official-style build succeeded. After appendix trimming, the build log reports **five total pages**. The root verified **three main-content pages**, followed by references and appendix, within the four-page main-content limit. No overfull boxes were reported; three underfull boxes and the benign XeTeX inputenc warning remain. The root confirmed the final rebuild after the scientific-precision and bibliography edits: **3 main-content + 1 references + 1 appendix pages**, with no undefined references or overfull boxes. No font/margin compression was used.

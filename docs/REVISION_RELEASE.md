@@ -1,5 +1,15 @@
 # December 2026 revision bundle
 
+## December 5 update
+
+The current Fabricated Authority PDF has **4 body + 1 references + 1 appendix pages**, within the official short-paper limit. Its new evidence-boundaries section explicitly lists all missing evaluations rather than claiming the weaknesses are experimentally resolved. The earlier 3-body-page build described below is superseded.
+
+A separate **Fabricated Authority** workshop poster is now in `poster/fabricated_authority/Fabricated_Authority_610x850mm.pdf`, with editable source, vector charts, preview, build script and selfcheck. It is portrait 610 × 850 mm, with 6 embedded fonts, no raster images, and no detected text overflow or overlap. NeuroPRISM remains a separate artifact, not the poster for this paper.
+
+See `DECEMBER_5_REQUIREMENTS.md` for verified deadlines, venue requirements, and the inaccessible screenshot limitation. Fresh offline statistical exports and final paper PDF validation are in `paper/camera_ready/evidence/`. The targeted suite again passed 172 tests and 37 subtests. No new hosted experiments were run.
+
+## Earlier December 4 delivery record
+
 This branch combines the independent implementation PRs #15, #16 and #17 with a revised Fabricated Authority paper and a separate NeuroPRISM poster. Main is not modified. NeuroPRISM is not presented as the accepted AIWILD paper.
 
 ## Deliverables
